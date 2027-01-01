@@ -1,0 +1,56 @@
+{
+  "name": "realitycheck-local",
+  "version": "0.3.1",
+  "private": true,
+  "description": "Turn ordinary user input and sampled visual glitches into repeatable local browser tests.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "realitycheck": "./bin/realitycheck.mjs"
+  },
+  "scripts": {
+    "start": "node bin/realitycheck.mjs demo",
+    "test": "node --test test/*.test.mjs",
+    "rc": "node bin/realitycheck.mjs",
+    "quick": "node bin/realitycheck.mjs quick",
+    "demo": "node bin/realitycheck.mjs demo",
+    "test:browser": "node test/browser-contract.mjs",
+    "test:review": "node test/review-contract.mjs",
+    "test:schema": "node test/schema-consistency.mjs",
+    "test:input-policy": "node test/input-policy-03.mjs",
+    "test:demo": "node test/public-demo.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.66.1",
+    "pngjs": "7.0.0"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "prettier": "3.6.2"
+  },
+  "keywords": [
+    "playwright",
+    "testing",
+    "web-games",
+    "regression-testing",
+    "visual-testing",
+    "reproducibility"
+  ],
+  "files": [
+    "bin",
+    "src",
+    "schema",
+    "fixture",
+    "examples",
+    "docs",
+    "demo",
+    "LICENSE",
+    "README.md",
+    "NOTICES.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "CHANGELOG.md"
+  ]
+}

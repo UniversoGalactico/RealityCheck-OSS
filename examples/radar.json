@@ -1,0 +1,76 @@
+{
+  "$schema": "../schema/realitycheck.schema.json",
+  "schema": 1,
+  "name": "Orbital Relay",
+  "root": "radar-lab",
+  "entry": "index.html",
+  "variants": {
+    "before": "?edition=before",
+    "after": "?edition=after"
+  },
+  "conditions": {
+    "steady": {
+      "viewport": {
+        "width": 850,
+        "height": 590
+      },
+      "latencyMs": 0
+    }
+  },
+  "journeys": [
+    {
+      "id": "scale-pop",
+      "title": "A lens refresh never momentarily inflates the beacon",
+      "profile": "hurried",
+      "condition": "steady",
+      "steps": [
+        {
+          "op": "click",
+          "id": "zoom"
+        }
+      ],
+      "check": {
+        "kind": "stableSprite",
+        "id": "beacon",
+        "maxAreaRatio": 3,
+        "maxDurationMs": 230
+      }
+    },
+    {
+      "id": "blink",
+      "title": "Refreshing the track never briefly removes the beacon",
+      "profile": "hurried",
+      "condition": "steady",
+      "steps": [
+        {
+          "op": "click",
+          "id": "track"
+        }
+      ],
+      "check": {
+        "kind": "stableSprite",
+        "id": "beacon",
+        "maxAreaRatio": 3,
+        "maxDurationMs": 230
+      }
+    },
+    {
+      "id": "intended-pan",
+      "title": "A deliberate positional animation is not a size or visibility failure",
+      "profile": "hurried",
+      "condition": "steady",
+      "steps": [
+        {
+          "op": "click",
+          "id": "pan"
+        }
+      ],
+      "check": {
+        "kind": "stableSprite",
+        "id": "beacon",
+        "maxAreaRatio": 3,
+        "maxDurationMs": 230
+      }
+    }
+  ]
+}

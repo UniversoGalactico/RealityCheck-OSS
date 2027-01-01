@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Ticket desk</title
+  ><style>
+    body {
+      background: #20303a;
+      color: #fdf4df;
+      font: 20px system-ui;
+      display: grid;
+      place-items: center;
+      min-height: 80vh;
+    }
+    article {
+      background: #304b54;
+      border: 1px solid #729291;
+      border-radius: 18px;
+      padding: 23px;
+    }
+    small {
+      color: #a0eacc;
+      letter-spacing: 0.16em;
+    }
+    button {
+      border: 0;
+      border-radius: 8px;
+      background: #a0eacc;
+      color: #132933;
+      font: inherit;
+      padding: 11px 17px;
+      cursor: pointer;
+    }
+  </style>
+  <article>
+    <small>ADAPTER EXAMPLE 02</small>
+    <h1>Ticket desk</h1>
+    <p>One booking, one receipt.</p>
+    <button data-testid="reserve">Reserve a seat</button>
+    <p>Receipts: <strong data-testid="receipts">0</strong></p>
+  </article>
+  <script type="module">
+    let count = 0;
+    const button = document.querySelector('button'),
+      receipts = document.querySelector('strong');
+    button.onclick = () => {
+      receipts.textContent = String(++count);
+    };
+  </script>
+</html>

@@ -1,0 +1,267 @@
+{
+  "$schema": "../schema/realitycheck.schema.json",
+  "schema": 1,
+  "name": "Skyline Dispatch",
+  "root": "../fixture",
+  "entry": "index.html",
+  "variants": {
+    "before": "?edition=before",
+    "after": "?edition=after"
+  },
+  "conditions": {
+    "steady": {
+      "viewport": {
+        "width": 1000,
+        "height": 740
+      },
+      "latencyMs": 0
+    },
+    "asymmetric": {
+      "viewport": {
+        "width": 1000,
+        "height": 740
+      },
+      "latencyMs": 25,
+      "delays": {
+        "/routes/amber.json": 600,
+        "/routes/tide.json": 25
+      }
+    },
+    "handset": {
+      "viewport": {
+        "width": 360,
+        "height": 740
+      },
+      "latencyMs": 15,
+      "touch": true
+    },
+    "reconnect": {
+      "viewport": {
+        "width": 820,
+        "height": 720
+      },
+      "latencyMs": 25
+    }
+  },
+  "journeys": [
+    {
+      "id": "stale-briefing",
+      "title": "The preview follows the most recent route choice",
+      "profile": "competitive",
+      "condition": "asymmetric",
+      "steps": [
+        {
+          "op": "click",
+          "id": "pick-orbit"
+        },
+        {
+          "op": "click",
+          "id": "pick-amber"
+        },
+        {
+          "op": "click",
+          "id": "pick-tide"
+        },
+        {
+          "op": "settle"
+        }
+      ],
+      "check": {
+        "kind": "sameText",
+        "left": "selected",
+        "right": "preview"
+      }
+    },
+    {
+      "id": "saved-preference",
+      "title": "Detailed labels survive reopening settings",
+      "profile": "relaxed",
+      "condition": "steady",
+      "steps": [
+        {
+          "op": "click",
+          "id": "help"
+        },
+        {
+          "op": "click",
+          "id": "labels"
+        },
+        {
+          "op": "click",
+          "id": "close"
+        },
+        {
+          "op": "click",
+          "id": "help"
+        }
+      ],
+      "check": {
+        "kind": "attribute",
+        "id": "labels",
+        "name": "aria-pressed",
+        "value": "true"
+      }
+    },
+    {
+      "id": "keyboard-return",
+      "title": "Closing with Escape returns focus to the opener",
+      "profile": "keyboard",
+      "condition": "steady",
+      "steps": [
+        {
+          "op": "click",
+          "id": "help"
+        },
+        {
+          "op": "key",
+          "key": "Escape"
+        }
+      ],
+      "check": {
+        "kind": "focused",
+        "id": "help"
+      }
+    },
+    {
+      "id": "small-screen",
+      "title": "Start session is not clipped on a narrow display",
+      "profile": "first-timer",
+      "condition": "handset",
+      "steps": [
+        {
+          "op": "viewport",
+          "width": 390,
+          "height": 780
+        },
+        {
+          "op": "viewport",
+          "width": 360,
+          "height": 740
+        }
+      ],
+      "check": {
+        "kind": "insideViewportX",
+        "id": "dispatch"
+      }
+    },
+    {
+      "id": "transient-flash",
+      "title": "Closing settings never paints a full-page white pulse",
+      "profile": "hurried",
+      "condition": "steady",
+      "steps": [
+        {
+          "op": "click",
+          "id": "help"
+        },
+        {
+          "op": "wait",
+          "ms": 70
+        },
+        {
+          "op": "click",
+          "id": "close"
+        },
+        {
+          "op": "wait",
+          "ms": 220
+        }
+      ],
+      "check": {
+        "kind": "noBlankPulse",
+        "minBrightFraction": 0.94,
+        "maxDurationMs": 450
+      }
+    },
+    {
+      "id": "reconnect-retry",
+      "title": "Retry recovers the preview after a normal network interruption",
+      "profile": "interrupted",
+      "condition": "reconnect",
+      "steps": [
+        {
+          "op": "offline",
+          "value": true
+        },
+        {
+          "op": "click",
+          "id": "pick-tide"
+        },
+        {
+          "op": "settle"
+        },
+        {
+          "op": "offline",
+          "value": false
+        },
+        {
+          "op": "click",
+          "id": "retry"
+        },
+        {
+          "op": "settle"
+        }
+      ],
+      "check": {
+        "kind": "text",
+        "id": "preview",
+        "value": "Tide"
+      }
+    },
+    {
+      "id": "normal-dispatch",
+      "title": "A normal session can start",
+      "profile": "first-timer",
+      "condition": "steady",
+      "steps": [
+        {
+          "op": "click",
+          "id": "dispatch"
+        }
+      ],
+      "check": {
+        "kind": "text",
+        "id": "session",
+        "value": "Session active"
+      }
+    }
+  ],
+  "walks": [
+    {
+      "id": "route-sampler",
+      "title": "The briefing agrees with the last choice in a generated tour",
+      "profile": "competitive",
+      "condition": "asymmetric",
+      "controls": ["pick-orbit", "pick-amber", "pick-tide"],
+      "turns": [3, 6],
+      "finish": [
+        {
+          "op": "settle"
+        }
+      ],
+      "check": {
+        "kind": "sameText",
+        "left": "selected",
+        "right": "preview"
+      }
+    },
+    {
+      "id": "route-pairs",
+      "title": "Given two deliberate choices, show the briefing for the last route",
+      "profile": "competitive",
+      "condition": "asymmetric",
+      "controls": ["pick-orbit", "pick-amber", "pick-tide"],
+      "turns": [2, 2],
+      "finish": [
+        {
+          "op": "settle"
+        }
+      ],
+      "check": {
+        "kind": "sameText",
+        "left": "selected",
+        "right": "preview"
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shiftboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4f7;color:#172b3a;font:16px system-ui,sans-serif}main{max-width:680px;margin:24px auto;padding:16px}header{background:#173146;color:white;padding:20px;border-radius:14px}h1{font-size:26px;margin:0 0 4px}header p{margin:0;color:#cadbe7}
+.controls,.schedule{background:white;margin-top:16px;border:1px solid #b5c7d3;padding:16px;border-radius:14px}.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.controls label{display:flex;align-items:center;gap:6px}
+button,select,input{font:inherit}button,select{min-height:42px;border:1px solid #52728a;border-radius:8px;background:white;color:#173146;padding:8px 12px}button{cursor:pointer}button.primary{background:#246b89;color:white;border-color:#246b89}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #1596c4;outline-offset:3px}
+article{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid #d6e1e8}article:last-child{border:0}article strong,article small{display:block}article small{color:#516c7e}body.compact article{padding-top:5px;padding-bottom:5px}body.compact .controls{padding:9px 16px}
+dialog{border:0;border-radius:14px;box-shadow:0 15px 50px #0004;width:min(440px,90vw);padding:24px}dialog::backdrop{background:#142a4266}dialog h2{margin:0 0 16px}dialog input{display:block;width:100%;padding:10px;margin:8px 0 20px}dialog div{display:flex;justify-content:flex-end;gap:10px}#summary{font-weight:600}footer{font-size:13px;margin:18px 4px;color:#5a7282}@media(max-width:460px){main{margin:0 auto;padding:12px}.controls,.schedule{padding:12px}article{gap:6px}article button{min-width:80px}header{padding:16px}}
+</style></head><body><main>
+<header><h1>Shiftboard</h1><p>Dispatch · today's crew roster</p></header>
+<section class="controls" aria-label="Roster options">
+<label>Show shifts <select id="filter"><option value="all">All shifts</option><option value="open">Open shifts</option><option value="filled">Filled shifts</option></select></label>
+<label><input id="compact" type="checkbox"> Compact view</label>
+<button id="reset">Clear filter</button><button id="reload">Reload roster</button>
+</section>
+<section class="schedule" aria-label="Crew schedule"><div id="summary" data-testid="summary" role="status" aria-live="polite"></div><div id="rows"></div></section>
+<footer>Sandbox roster · changes remain in this browser only.</footer>
+<dialog id="editor" aria-labelledby="editor-title"><h2 id="editor-title">Edit shift</h2><form id="form"><label>Shift note <input id="note" maxlength="40" autocomplete="off"></label><div><button type="button" id="cancel">Cancel</button><button type="submit" class="primary">Save note</button></div></form></dialog>
+</main><script>
+const earlier=new URLSearchParams(location.search).get('edition')==='earlier';
+const shifts=[{name:'Morning',staff:'Riley',state:'filled',note:'Front desk'},{name:'Midday',staff:'Unassigned',state:'open',note:'Counter'},{name:'Evening',staff:'Unassigned',state:'open',note:'Packing'},{name:'Night',staff:'Sam',state:'filled',note:'Inventory'}];
+const filter=document.querySelector('#filter'),compact=document.querySelector('#compact'),rows=document.querySelector('#rows'),summary=document.querySelector('#summary'),editor=document.querySelector('#editor'),note=document.querySelector('#note');
+let active=null,trigger=null;
+function render(){const shown=shifts.filter(s=>filter.value==='all'||s.state===filter.value);summary.textContent=shown.length+' of '+shifts.length+' shifts';rows.replaceChildren();for(const s of shown){const article=document.createElement('article'),label=document.createElement('div'),title=document.createElement('strong'),detail=document.createElement('small'),button=document.createElement('button');title.textContent=s.name;detail.textContent=s.staff+' · '+s.note;label.append(title,detail);button.textContent='Edit '+s.name;button.addEventListener('click',()=>{active=s;trigger=button;note.value=s.note;editor.showModal();note.focus()});article.append(label,button);rows.append(article)}}
+function applyCompact(){document.body.classList.toggle('compact',compact.checked)}
+filter.addEventListener('change',render);
+compact.checked=localStorage.getItem('shiftboard.compact')==='true';applyCompact();compact.addEventListener('change',()=>{applyCompact();if(!earlier)localStorage.setItem('shiftboard.compact',String(compact.checked))});
+function closeCancel(){editor.close();if(earlier)filter.focus();else trigger?.focus();active=null;}
+document.querySelector('#cancel').addEventListener('click',closeCancel);
+editor.addEventListener('cancel',e=>{e.preventDefault();closeCancel()});
+document.querySelector('#form').addEventListener('submit',e=>{e.preventDefault();if(active){active.note=note.value;editor.close();if(earlier)filter.value='all';render();const name=active.name;active=null;for(const b of rows.querySelectorAll('button'))if(b.textContent==='Edit '+name)b.focus()}});
+document.querySelector('#reset').addEventListener('click',()=>{filter.value='all';render()});
+document.querySelector('#reload').addEventListener('click',()=>location.reload());
+render();
+</script></body></html>

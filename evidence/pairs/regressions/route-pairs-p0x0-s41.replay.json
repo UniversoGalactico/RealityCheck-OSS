@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "type": "realitycheck-replay",
+  "project": "../../../examples/skyline.json",
+  "journey": "route-pairs-p0x0-s41",
+  "generatedFrom": {
+    "strategy": "pairs",
+    "walk": "route-pairs",
+    "seed": 41,
+    "profile": "competitive",
+    "left": 0,
+    "right": 0
+  },
+  "condition": "asymmetric",
+  "environment": {
+    "viewport": {
+      "width": 1000,
+      "height": 740
+    },
+    "latencyMs": 25,
+    "delays": {
+      "/routes/amber.json": 600,
+      "/routes/tide.json": 25
+    }
+  },
+  "profile": "competitive",
+  "seed": 4111183311,
+  "variant": "before",
+  "knownFailingVariant": null,
+  "check": {
+    "kind": "sameText",
+    "left": "selected",
+    "right": "preview"
+  },
+  "controls": {},
+  "assets": {
+    "before": {
+      "algorithm": "SHA-256",
+      "scope": "local static responses actually observed; query strings omitted",
+      "paths": {
+        "/app.mjs": "60d69551aebbf34c6bfc507bee1662149a1301ab01bd08845ba0f76f61dacbc6",
+        "/index.html": "a21e0d76d075cba934b6b9462cf1bd8b439ad3cc7c1cbb810f3727d9c4e996ac",
+        "/routes/orbit.json": "643047cf64ebab2801d81656d02fd8ba53f19dc9142c0b1e0ee1f5ae6c9a47ec",
+        "/style.css": "92ac4d5f882abcb44a8190d04c6336e0aa3c74e621947e27a88df09179e00981"
+      },
+      "mutated": [],
+      "overflow": false
+    },
+    "after": {
+      "algorithm": "SHA-256",
+      "scope": "local static responses actually observed; query strings omitted",
+      "paths": {
+        "/app.mjs": "60d69551aebbf34c6bfc507bee1662149a1301ab01bd08845ba0f76f61dacbc6",
+        "/index.html": "a21e0d76d075cba934b6b9462cf1bd8b439ad3cc7c1cbb810f3727d9c4e996ac",
+        "/routes/orbit.json": "643047cf64ebab2801d81656d02fd8ba53f19dc9142c0b1e0ee1f5ae6c9a47ec",
+        "/style.css": "92ac4d5f882abcb44a8190d04c6336e0aa3c74e621947e27a88df09179e00981"
+      },
+      "mutated": [],
+      "overflow": false
+    }
+  },
+  "steps": [
+    {
+      "op": "click",
+      "id": "pick-orbit",
+      "stepId": 1,
+      "paceMs": 7,
+      "modality": "pointer"
+    },
+    {
+      "op": "click",
+      "id": "pick-orbit",
+      "stepId": 2,
+      "paceMs": 1,
+      "modality": "pointer"
+    },
+    {
+      "op": "settle",
+      "stepId": 3,
+      "paceMs": 9
+    }
+  ]
+}

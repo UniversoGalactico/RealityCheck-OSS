@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Orbital Relay · sprite lab</title
+  ><style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #101921;
+      color: #e8f5ed;
+      font: 16px system-ui;
+    }
+    main {
+      max-width: 740px;
+      margin: 26px auto;
+      padding: 22px;
+    }
+    small {
+      font-family: monospace;
+      color: #9adebd;
+    }
+    h1 {
+      letter-spacing: -0.05em;
+      font-size: 44px;
+      margin: 6px 0;
+    }
+    p {
+      color: #aabbc5;
+    }
+    .screen {
+      height: 220px;
+      border: 1px solid #426564;
+      border-radius: 14px;
+      background:
+        repeating-linear-gradient(0deg, transparent 0 19px, #58828026 20px),
+        repeating-linear-gradient(90deg, transparent 0 19px, #58828026 20px), #17383b;
+      display: grid;
+      place-items: center;
+    }
+    .sprite {
+      width: 26px;
+      height: 26px;
+      border-radius: 45% 55% 45% 15%;
+      background: #ffe38a;
+      border: 3px solid #e5ac53;
+      box-shadow: 0 0 0 7px #d49c4d25;
+    }
+    .bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+    button {
+      border: 1px solid #698f86;
+      border-radius: 8px;
+      color: #daefe6;
+      background: #24443d;
+      padding: 0.7em 1.1em;
+      font: inherit;
+      cursor: pointer;
+    }
+  </style>
+  <main>
+    <small>MOTION LAB / TELEMETRY</small>
+    <h1>Orbital relay.</h1>
+    <p>Track a single beacon while toggling normal display modes.</p>
+    <div class="screen"><div class="sprite" data-testid="beacon"></div></div>
+    <div class="bar">
+      <button data-testid="zoom">Resync lens</button
+      ><button data-testid="track">Refresh track</button><button data-testid="pan">Pan map</button>
+    </div>
+  </main>
+  <script type="module">
+    const b = document.querySelector('.sprite');
+    const old = new URLSearchParams(location.search).get('edition') === 'before';
+    const cmd = (id, f) => (document.querySelector('[data-testid="' + id + '"]').onclick = f);
+    const framePulse = (key, value, restore) => {
+      if (!old) return;
+      requestAnimationFrame(() => {
+        b.style[key] = value;
+        requestAnimationFrame(() => {
+          b.style[key] = restore;
+        });
+      });
+    };
+    cmd('zoom', () => framePulse('scale', '4', '1'));
+    cmd('track', () => framePulse('visibility', 'hidden', 'visible'));
+    cmd('pan', () => {
+      b.animate([{ translate: '0 0' }, { translate: '54px 0' }, { translate: '0 0' }], {
+        duration: 180,
+      });
+    });
+  </script>
+</html>

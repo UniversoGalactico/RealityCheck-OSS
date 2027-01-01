@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "project": "Skyline · Dispatch desk",
+  "editions": {
+    "current": {
+      "items": [
+        {
+          "descriptor": {
+            "role": "region",
+            "name": "Briefing"
+          },
+          "role": "region",
+          "name": "Briefing",
+          "interactive": false,
+          "disabled": false,
+          "tag": "section",
+          "preferredAlias": "Briefing",
+          "alias": "briefing"
+        },
+        {
+          "descriptor": {
+            "role": "heading",
+            "name": "Dispatch desk."
+          },
+          "role": "heading",
+          "name": "Dispatch desk.",
+          "interactive": false,
+          "disabled": false,
+          "tag": "h1",
+          "preferredAlias": "Dispatch desk.",
+          "alias": "dispatch-desk"
+        },
+        {
+          "descriptor": {
+            "testId": "preview"
+          },
+          "role": "heading",
+          "name": "Orbit",
+          "interactive": false,
+          "disabled": false,
+          "tag": "h2",
+          "preferredAlias": "preview",
+          "alias": "preview"
+        },
+        {
+          "descriptor": {
+            "testId": "help"
+          },
+          "role": "button",
+          "name": "☷   Flight settings",
+          "interactive": true,
+          "disabled": false,
+          "tag": "button",
+          "preferredAlias": "help",
+          "alias": "help"
+        },
+        {
+          "descriptor": {
+            "testId": "dispatch"
+          },
+          "role": "button",
+          "name": "Start session ↗",
+          "interactive": true,
+          "disabled": false,
+          "tag": "button",
+          "preferredAlias": "dispatch",
+          "alias": "dispatch"
+        },
+        {
+          "descriptor": {
+            "testId": "pick-orbit"
+          },
+          "role": "button",
+          "name": "◉ Orbit LOCAL / 01",
+          "interactive": true,
+          "disabled": false,
+          "tag": "button",
+          "preferredAlias": "pick-orbit",
+          "alias": "pick-orbit"
+        },
+        {
+          "descriptor": {
+            "testId": "pick-amber"
+          },
+          "role": "button",
+          "name": "◒ Amber WEST / 02",
+          "interactive": true,
+          "disabled": false,
+          "tag": "button",
+          "preferredAlias": "pick-amber",
+          "alias": "pick-amber"
+        },
+        {
+          "descriptor": {
+            "testId": "pick-tide"
+          },
+          "role": "button",
+          "name": "≈ Tide EAST / 03",
+          "interactive": true,
+          "disabled": false,
+          "tag": "button",
+          "preferredAlias": "pick-tide",
+          "alias": "pick-tide"
+        },
+        {
+          "descriptor": {
+            "domId": "routes"
+          },
+          "role": "div",
+          "name": "Flight routes",
+          "interactive": false,
+          "disabled": false,
+          "tag": "div",
+          "preferredAlias": "routes",
+          "alias": "routes"
+        },
+        {
+          "descriptor": {
+            "testId": "selected"
+          },
+          "role": "span",
+          "name": "selected",
+          "interactive": false,
+          "disabled": false,
+          "tag": "span",
+          "preferredAlias": "selected",
+          "alias": "selected"
+        },
+        {
+          "descriptor": {
+            "domId": "description"
+          },
+          "role": "p",
+          "name": "description",
+          "interactive": false,
+          "disabled": false,
+          "tag": "p",
+          "preferredAlias": "description",
+          "alias": "description"
+        },
+        {
+          "descriptor": {
+            "testId": "load-state"
+          },
+          "role": "p",
+          "name": "load-state",
+          "interactive": false,
+          "disabled": false,
+          "tag": "p",
+          "preferredAlias": "load-state",
+          "alias": "load-state"
+        },
+        {
+          "descriptor": {
+            "testId": "session"
+          },
+          "role": "p",
+          "name": "session",
+          "interactive": false,
+          "disabled": false,
+          "tag": "p",
+          "preferredAlias": "session",
+          "alias": "session"
+        }
+      ],
+      "warnings": [],
+      "exceptions": 0,
+      "title": "Skyline · Dispatch desk"
+    }
+  }
+}

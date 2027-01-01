@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "name": "Context isolation verification",
+  "root": "turnstile",
+  "entry": "index.html",
+  "variants": {
+    "build": ""
+  },
+  "conditions": {
+    "desktop": {
+      "viewport": {
+        "width": 430,
+        "height": 450
+      }
+    }
+  },
+  "journeys": [
+    {
+      "id": "fresh",
+      "title": "Each isolated visit starts at one",
+      "profile": "relaxed",
+      "condition": "desktop",
+      "steps": [],
+      "check": {
+        "kind": "text",
+        "id": "visits",
+        "value": "1"
+      }
+    },
+    {
+      "id": "disabled-input",
+      "title": "An action on a disabled button is blocked",
+      "profile": "keyboard",
+      "condition": "desktop",
+      "steps": [
+        {
+          "op": "click",
+          "id": "disabled"
+        }
+      ],
+      "check": {
+        "kind": "text",
+        "id": "visits",
+        "value": "1"
+      }
+    },
+    {
+      "id": "unfocusable",
+      "title": "A focus action cannot silently target the wrong control",
+      "profile": "keyboard",
+      "condition": "desktop",
+      "steps": [
+        {
+          "op": "focus",
+          "id": "plain"
+        }
+      ],
+      "check": {
+        "kind": "text",
+        "id": "visits",
+        "value": "1"
+      }
+    },
+    {
+      "id": "no-visible-reference",
+      "title": "An absent sprite with no baseline is inconclusive",
+      "profile": "relaxed",
+      "condition": "desktop",
+      "steps": [],
+      "check": {
+        "kind": "stableSprite",
+        "id": "unseen",
+        "maxAreaRatio": 2,
+        "maxDurationMs": 90
+      }
+    }
+  ]
+}

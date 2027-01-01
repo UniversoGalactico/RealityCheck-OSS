@@ -1,0 +1,161 @@
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+.room {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: system-ui, sans-serif;
+  background: #101d25;
+  color: #edeccf;
+}
+.room {
+  position: relative;
+}
+.beam {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+}
+.room.beacon .beam {
+  opacity: 1;
+}
+.scope {
+  position: absolute;
+  left: 14%;
+  top: 18%;
+  width: 30%;
+  height: 24%;
+  overflow: hidden;
+  background: #122b35;
+  border: 2px solid #4e8581;
+}
+.ticks,
+.axis {
+  position: absolute;
+  inset: 0;
+  opacity: 0.42;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 11%, #376166 11% 11.5%, transparent 11.5% 12%),
+    repeating-linear-gradient(0deg, transparent 0 23%, #31565b 23% 24%, transparent 24% 25%);
+}
+.axis {
+  background: linear-gradient(0deg, transparent 49%, #93bdb1 50%, transparent 51%);
+  opacity: 0.35;
+}
+#drone {
+  display: block;
+  position: absolute;
+  width: 18%;
+  height: 30%;
+  top: 35%;
+  left: 41%;
+  background: #ffb66a;
+  clip-path: polygon(
+    0 50%,
+    45% 10%,
+    45% 24%,
+    71% 0,
+    63% 35%,
+    100% 50%,
+    63% 65%,
+    71% 100%,
+    45% 76%,
+    45% 90%
+  );
+  transform-origin: center;
+}
+.shape #drone {
+  transform: scale(2.2, 0.454545);
+}
+.drift #drone {
+  transform: translateX(15px);
+}
+.scope-flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+}
+.spot .scope-flash {
+  opacity: 1;
+}
+.dock {
+  position: absolute;
+  left: 49%;
+  top: 12%;
+  width: 40%;
+  max-width: 530px;
+  color: #ceebe5;
+}
+.dock small {
+  font:
+    700 11px ui-monospace,
+    monospace;
+  letter-spacing: 0.13em;
+  color: #ffb66a;
+}
+.dock h1 {
+  font-size: clamp(24px, 5vw, 62px);
+  line-height: 1.06;
+  margin: 12px 0;
+}
+.dock p {
+  max-width: 480px;
+}
+.warning {
+  font-size: 12px;
+  opacity: 0.85;
+}
+.actions {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+button {
+  font: 600 14px system-ui;
+  color: #e9f8ed;
+  background: #213d42;
+  border: 1px solid #668c88;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+button:focus-visible {
+  outline: 3px solid #ffb66a;
+}
+button:active {
+  background: #3c5655;
+}
+p[role='status'] {
+  font:
+    12px ui-monospace,
+    monospace;
+  color: #b5e2b2;
+}
+@media (max-width: 550px) {
+  .dock {
+    top: 48%;
+    left: 7%;
+    width: 86%;
+  }
+  .dock h1 {
+    font-size: 27px;
+  }
+  .dock p {
+    margin: 6px 0;
+  }
+  .scope {
+    border-width: 1px;
+  }
+  .actions {
+    gap: 5px;
+  }
+  button {
+    font-size: 13px;
+  }
+}

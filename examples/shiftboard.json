@@ -1,0 +1,217 @@
+{
+  "schema": 1,
+  "name": "Shiftboard \u00b7 independent public contract",
+  "root": "shiftboard",
+  "entry": "index.html",
+  "variants": {
+    "before": "?edition=earlier",
+    "after": "?edition=fixed"
+  },
+  "conditions": {
+    "desktop": {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      }
+    },
+    "phone": {
+      "viewport": {
+        "width": 360,
+        "height": 780
+      },
+      "touch": true
+    }
+  },
+  "controls": {
+    "filter": {
+      "role": "combobox",
+      "name": "Show shifts"
+    },
+    "morning": {
+      "role": "button",
+      "name": "Edit Morning"
+    },
+    "midday": {
+      "role": "button",
+      "name": "Edit Midday"
+    },
+    "note": {
+      "role": "textbox",
+      "name": "Shift note"
+    },
+    "save": {
+      "role": "button",
+      "name": "Save note"
+    },
+    "cancel": {
+      "role": "button",
+      "name": "Cancel"
+    },
+    "compact": {
+      "role": "checkbox",
+      "name": "Compact view"
+    },
+    "reload": {
+      "role": "button",
+      "name": "Reload roster"
+    },
+    "clear": {
+      "role": "button",
+      "name": "Clear filter"
+    }
+  },
+  "journeys": [
+    {
+      "id": "retain-filter",
+      "title": "Editing a visible row preserves the selected filter",
+      "profile": "fast-repeat",
+      "condition": "desktop",
+      "steps": [
+        {
+          "op": "select",
+          "id": "filter",
+          "value": "open"
+        },
+        {
+          "op": "click",
+          "id": "midday"
+        },
+        {
+          "op": "fill",
+          "id": "note",
+          "value": "Holdout synthetic note"
+        },
+        {
+          "op": "click",
+          "id": "save"
+        }
+      ],
+      "check": {
+        "kind": "text",
+        "id": "summary",
+        "value": "2 of 4 shifts"
+      }
+    },
+    {
+      "id": "restore-focus",
+      "title": "Escape restores focus to the row that opened the dialog",
+      "profile": "competitive",
+      "condition": "desktop",
+      "steps": [
+        {
+          "op": "click",
+          "id": "midday"
+        },
+        {
+          "op": "key",
+          "key": "Escape"
+        }
+      ],
+      "check": {
+        "kind": "focused",
+        "id": "midday"
+      }
+    },
+    {
+      "id": "persist-compact",
+      "title": "The compact preference survives a real page reload",
+      "profile": "competitive",
+      "condition": "desktop",
+      "steps": [
+        {
+          "op": "click",
+          "id": "compact"
+        },
+        {
+          "op": "navigate",
+          "id": "reload"
+        }
+      ],
+      "check": {
+        "kind": "checked",
+        "id": "compact",
+        "value": true
+      }
+    },
+    {
+      "id": "ordinary-filter",
+      "title": "Open shifts shows two rows",
+      "profile": "competitive",
+      "condition": "desktop",
+      "steps": [
+        {
+          "op": "select",
+          "id": "filter",
+          "value": "open"
+        }
+      ],
+      "check": {
+        "kind": "text",
+        "id": "summary",
+        "value": "2 of 4 shifts"
+      }
+    },
+    {
+      "id": "explicit-clear",
+      "title": "Clear filter is intentionally allowed to restore all rows",
+      "profile": "competitive",
+      "condition": "desktop",
+      "steps": [
+        {
+          "op": "select",
+          "id": "filter",
+          "value": "filled"
+        },
+        {
+          "op": "click",
+          "id": "clear"
+        }
+      ],
+      "check": {
+        "kind": "text",
+        "id": "summary",
+        "value": "4 of 4 shifts"
+      }
+    },
+    {
+      "id": "toggle-off",
+      "title": "Toggling twice returns to the unchecked state",
+      "profile": "competitive",
+      "condition": "desktop",
+      "steps": [
+        {
+          "op": "click",
+          "id": "compact"
+        },
+        {
+          "op": "click",
+          "id": "compact"
+        }
+      ],
+      "check": {
+        "kind": "checked",
+        "id": "compact",
+        "value": false
+      }
+    },
+    {
+      "id": "viewport",
+      "title": "The opening schedule fits the viewport",
+      "profile": "competitive",
+      "condition": "desktop",
+      "steps": [],
+      "check": {
+        "kind": "pageFits"
+      }
+    }
+  ],
+  "personas": {
+    "fast-repeat": {
+      "base": "competitive",
+      "paceMs": [2, 22],
+      "repeatChance": 0.75,
+      "activation": "pointer",
+      "description": "Quick deliberate taps with frequent revisits."
+    }
+  }
+}

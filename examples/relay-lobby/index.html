@@ -1,0 +1,114 @@
+<!doctype html><meta charset="utf-8" /><meta
+  name="viewport"
+  content="width=device-width,initial-scale=1"
+/><title>Relay Lobby</title
+><style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    background: #102229;
+    margin: 0;
+    color: #e6f4ef;
+    font: 16px/1.5 system-ui;
+  }
+  main {
+    max-width: 670px;
+    margin: 40px auto;
+    padding: 20px;
+  }
+  h1 {
+    font-size: clamp(35px, 7vw, 55px);
+    letter-spacing: -0.06em;
+    margin: 4px 0;
+  }
+  small {
+    color: #83dcc1;
+    letter-spacing: 0.13em;
+  }
+  section {
+    padding: 24px;
+    background: #19333b;
+    border: 1px solid #34505d;
+    border-radius: 13px;
+  }
+  button {
+    font: 700 18px system-ui;
+    padding: 13px 18px;
+    border-radius: 8px;
+    border: 1px solid #2a5954;
+    background: #a1e9c4;
+    color: #132f25;
+    cursor: pointer;
+  }
+  button:disabled {
+    opacity: 0.45;
+  }
+  .wrap {
+    display: inline-block;
+    position: relative;
+  }
+  .layer {
+    position: absolute;
+    inset: 0;
+    background: transparent;
+    pointer-events: none;
+  }
+  .old .layer {
+    pointer-events: auto;
+  }
+  .long {
+    display: block;
+    max-width: 100%;
+    font-size: 18px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .badge {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 90px;
+  }
+  .row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 500px) {
+    .old .long {
+      width: 102px;
+    }
+  }
+  output {
+    font-family: monospace;
+    color: #e9c685;
+  }
+</style>
+<main>
+  <small>FIELD LAB · RELAY LOBBY</small>
+  <h1>Ready up.</h1>
+  <section>
+    <p id="mission" class="long">Northern station departure</p>
+    <p class="badge" data-testid="intentional-ticker" title="News from the relay">
+      News from the relay
+    </p>
+    <div class="row">
+      <div class="wrap">
+        <button id="join" aria-label="Join relay"><span>Join</span> relay</button>
+        <div class="layer" aria-hidden="true"></div>
+      </div>
+      <button data-testid="practice"><span>Practice</span></button
+      ><button disabled data-testid="locked">Private</button>
+    </div>
+    <p>Queued: <output data-testid="queued">0</output></p>
+  </section>
+</main>
+<script>
+  if (location.search === '?edition=before') document.body.classList.add('old');
+  let n = 0;
+  document.getElementById('join').onclick = () =>
+    (document.querySelector('output').textContent = String(++n));
+</script>

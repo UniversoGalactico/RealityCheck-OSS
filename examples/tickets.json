@@ -1,0 +1,76 @@
+{
+  "$schema": "../schema/realitycheck.schema.json",
+  "schema": 1,
+  "name": "Ticket Desk",
+  "root": "ticket-desk",
+  "entry": "index.html",
+  "variants": {
+    "v1": {
+      "root": "ticket-desk-v1"
+    },
+    "v2": {
+      "root": "ticket-desk"
+    }
+  },
+  "conditions": {
+    "doubleTap": {
+      "viewport": {
+        "width": 700,
+        "height": 500
+      },
+      "inputDelivery": {
+        "1": {
+          "copies": 2,
+          "delayMs": 40
+        }
+      }
+    },
+    "missedTap": {
+      "viewport": {
+        "width": 700,
+        "height": 500
+      },
+      "inputDelivery": {
+        "1": {
+          "copies": 0
+        }
+      }
+    }
+  },
+  "journeys": [
+    {
+      "id": "one-receipt",
+      "title": "Double delivery of a reserve action creates one receipt",
+      "profile": "competitive",
+      "condition": "doubleTap",
+      "steps": [
+        {
+          "op": "click",
+          "id": "reserve"
+        }
+      ],
+      "check": {
+        "kind": "text",
+        "id": "receipts",
+        "value": "1"
+      }
+    },
+    {
+      "id": "dropped-tap",
+      "title": "A dropped tap does not book a seat",
+      "profile": "relaxed",
+      "condition": "missedTap",
+      "steps": [
+        {
+          "op": "click",
+          "id": "reserve"
+        }
+      ],
+      "check": {
+        "kind": "text",
+        "id": "receipts",
+        "value": "0"
+      }
+    }
+  ]
+}

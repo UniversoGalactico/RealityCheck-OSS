@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "name": "Relay Lobby",
+  "root": "relay-lobby",
+  "entry": "index.html",
+  "variants": {
+    "before": "?edition=before",
+    "after": "?edition=after"
+  },
+  "conditions": {
+    "desktop": {
+      "viewport": {
+        "width": 920,
+        "height": 640
+      }
+    },
+    "phone": {
+      "viewport": {
+        "width": 360,
+        "height": 740
+      },
+      "touch": true
+    }
+  },
+  "controls": {
+    "join": {
+      "role": "button",
+      "name": "Join relay"
+    },
+    "mission": {
+      "domId": "mission"
+    }
+  },
+  "journeys": [
+    {
+      "id": "join-hitbox",
+      "title": "The Join button receives ordinary pointer input",
+      "profile": "relaxed",
+      "condition": "phone",
+      "steps": [],
+      "check": {
+        "kind": "receivesPointer",
+        "id": "join"
+      }
+    },
+    {
+      "id": "mission-label",
+      "title": "The complete mission name fits the mobile label",
+      "profile": "relaxed",
+      "condition": "phone",
+      "steps": [],
+      "check": {
+        "kind": "textFits",
+        "id": "mission"
+      }
+    },
+    {
+      "id": "mission-desktop",
+      "title": "The identical title fits on a wide screen",
+      "profile": "relaxed",
+      "condition": "desktop",
+      "steps": [],
+      "check": {
+        "kind": "textFits",
+        "id": "mission"
+      }
+    },
+    {
+      "id": "ordinary-button",
+      "title": "A child span inside a button still receives its click",
+      "profile": "relaxed",
+      "condition": "desktop",
+      "steps": [],
+      "check": {
+        "kind": "receivesPointer",
+        "id": "practice"
+      }
+    }
+  ]
+}

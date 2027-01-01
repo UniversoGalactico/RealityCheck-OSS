@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Signal Hopper · a tiny game</title
+  ><link rel="stylesheet" href="style.css" />
+  <main>
+    <header>
+      <div>
+        <small>RELAY ARCADE / 01</small>
+        <h1>Signal Hopper</h1>
+      </div>
+      <p>Signals <b data-testid="score">0</b></p>
+    </header>
+    <section class="field">
+      <canvas
+        width="720"
+        height="250"
+        aria-label="Five pads and a small courier, with yellow signal rings"
+      ></canvas>
+      <div data-testid="pause-banner" class="overlay" hidden>
+        <h2>Taking a break?</h2>
+        <button data-testid="resume">Resume run</button>
+      </div>
+    </section>
+    <p class="status" aria-live="polite">
+      <span data-testid="state">Ready</span> · Pad <strong data-testid="lane">1 / 5</strong>
+    </p>
+    <div class="controls">
+      <button data-testid="start">Start run</button
+      ><button data-testid="left" aria-label="Hop to the left">← Hop</button
+      ><button data-testid="right" aria-label="Hop to the right">Hop →</button
+      ><button data-testid="pause">Pause</button>
+    </div>
+    <p>
+      Tap the pads or use the arrow keys. Collect a signal on each new pad. One move should never
+      hop twice.
+    </p>
+  </main>
+  <script type="module" src="game.mjs"></script>
+</html>

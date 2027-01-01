@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><title>Capture calibration (headless fixture)</title
+  ><style>
+    body {
+      background: #1d2c30;
+      color: #d5e6d8;
+      font: 18px system-ui;
+      padding: 6vw;
+    }
+    button {
+      padding: 12px 20px;
+    }
+    body.pulse::after {
+      content: '';
+      background: #fff;
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+  </style>
+  <h1>Capture calibration</h1>
+  <p>
+    No automatic motion. Used to estimate the limits of a sampled detector, not to certify every
+    frame.
+  </p>
+  <button data-testid="run">Run one transition</button
+  ><output>Idle</output>
+  <script type="module">
+    const n = Number(new URLSearchParams(location.search).get('raf'));
+    document.querySelector('button').onclick = () => {
+      if (!n) return;
+      const out = document.querySelector('output');
+      requestAnimationFrame(() => {
+        document.body.classList.add('pulse');
+        let left = n;
+        function next() {
+          left--;
+          if (left <= 0) {
+            document.body.classList.remove('pulse');
+            out.textContent = 'Transition completed';
+          } else requestAnimationFrame(next);
+        }
+        requestAnimationFrame(next);
+      });
+    };
+  </script>
+</html>

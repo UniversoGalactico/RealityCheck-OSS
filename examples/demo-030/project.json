@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "name": "Skyline · Dispatch desk",
+  "root": "../../fixture",
+  "entry": "index.html",
+  "variants": {
+    "current": {
+      "root": "../../fixture"
+    }
+  },
+  "controls": {
+    "briefing": {
+      "role": "region",
+      "name": "Briefing"
+    },
+    "dispatch-desk": {
+      "role": "heading",
+      "name": "Dispatch desk."
+    },
+    "preview": {
+      "testId": "preview"
+    },
+    "help": {
+      "testId": "help"
+    },
+    "dispatch": {
+      "testId": "dispatch"
+    },
+    "pick-orbit": {
+      "testId": "pick-orbit"
+    },
+    "pick-amber": {
+      "testId": "pick-amber"
+    },
+    "pick-tide": {
+      "testId": "pick-tide"
+    },
+    "routes": {
+      "domId": "routes"
+    },
+    "selected": {
+      "testId": "selected"
+    },
+    "description": {
+      "domId": "description"
+    },
+    "load-state": {
+      "testId": "load-state"
+    },
+    "session": {
+      "testId": "session"
+    }
+  },
+  "conditions": {
+    "desktop": {
+      "viewport": {
+        "width": 900,
+        "height": 650
+      }
+    },
+    "phone": {
+      "viewport": {
+        "width": 390,
+        "height": 780
+      },
+      "touch": true
+    },
+    "slow-phone": {
+      "viewport": {
+        "width": 390,
+        "height": 780
+      },
+      "touch": true,
+      "cpuSlowdown": 4,
+      "latencyMs": 180
+    }
+  },
+  "journeys": [
+    {
+      "id": "fits-desktop",
+      "title": "Entry page fits the desktop viewport",
+      "profile": "relaxed",
+      "condition": "desktop",
+      "steps": [],
+      "check": {
+        "kind": "pageFits"
+      }
+    },
+    {
+      "id": "fits-phone",
+      "title": "Entry page fits the phone viewport",
+      "profile": "relaxed",
+      "condition": "phone",
+      "steps": [],
+      "check": {
+        "kind": "pageFits"
+      }
+    },
+    {
+      "id": "entry-exceptions",
+      "title": "Opening the app raises no uncaught JavaScript exceptions",
+      "profile": "relaxed",
+      "condition": "desktop",
+      "steps": [],
+      "check": {
+        "kind": "noPageErrors"
+      }
+    }
+  ]
+}

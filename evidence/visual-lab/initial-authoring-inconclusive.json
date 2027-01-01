@@ -1,0 +1,561 @@
+{
+  "color": "#3ee6b2",
+  "point": {
+    "x": 398,
+    "y": 236
+  },
+  "edition": [
+    {
+      "edition": "before",
+      "status": "inconclusive",
+      "observation": {
+        "status": "inconclusive",
+        "description": "Color-sprite excursion did not establish a recovered endpoint",
+        "coverage": {
+          "colorAnchor": "#3ee6b2",
+          "normalization": "240 unit grid by longest side",
+          "region": {
+            "x": 0.09,
+            "y": 0.17,
+            "width": 0.73,
+            "height": 0.41
+          },
+          "minContrastDelta": 0,
+          "captured": 11,
+          "discardedAtCap": 0,
+          "decodeErrors": 0,
+          "clock": "host receipt in milliseconds, not a display refresh clock",
+          "frames": [
+            {
+              "at": 9,
+              "bright": 0,
+              "source": "compositor",
+              "sprite": {
+                "state": "seen",
+                "visible": true,
+                "components": 1,
+                "grid": [
+                  240,
+                  174
+                ],
+                "pixels": 61,
+                "box": {
+                  "x": 0.41667,
+                  "y": 0.36207,
+                  "width": 0.05,
+                  "height": 0.04598
+                }
+              }
+            },
+            {
+              "at": 37,
+              "bright": 0,
+              "source": "compositor",
+              "sprite": {
+                "state": "seen",
+                "visible": true,
+                "components": 1,
+                "grid": [
+                  240,
+                  174
+                ],
+                "pixels": 61,
+                "box": {
+                  "x": 0.41667,
+                  "y": 0.36207,
+                  "width": 0.05,
+                  "height": 0.04598
+                }
+              }
+            },
+            {
+              "at": 54,
+              "bright": 0,
+              "source": "baseline",
+              "sprite": {
+                "state": "seen",
+                "visible": true,
+                "components": 1,
+                "grid": [
+                  240,
+                  173
+                ],
+                "pixels": 69,
+                "box": {
+                  "x": 0.4125,
+                  "y": 0.35838,
+                  "width": 0.05833,
+                  "height": 0.05202
+                }
+              }
+            },
+            {
+              "at": 171,
+              "bright": 0,
+              "source": "compositor",
+              "sprite": {
+                "state": "seen",
+                "visible": true,
+                "components": 1,
+                "grid": [
+                  240,
+                  174
+                ],
+                "pixels": 58,
+                "box": {
+                  "x": 0.3875,
+                  "y": 0.37356,
+                  "width": 0.10417,
+                  "height": 0.02299
+                }
+              }
+            },
+            {
+              "at": 187,
+              "bright": 0,
+              "source": "compositor",
+              "sprite": {
+                "state": "seen",
+                "visible": true,
+                "components": 1,
+                "grid": [
+                  240,
+                  174
+                ],
+                "pixels": 58,
+                "box": {
+                  "x": 0.3875,
+                  "y": 0.37356,
+                  "width": 0.10417,
+                  "height": 0.02299
+                }
+              }
+            },
+            {
+              "at": 206,
+              "bright": 0,
+              "source": "compositor",
+              "sprite": {
+                "state": "seen",
+                "visible": true,
+                "components": 1,
+                "grid": [
+                  240,
+                  174
+                ],
+                "pixels": 58,
+                "box": {
+                  "x": 0.3875,
+                  "y": 0.37356,
+                  "width": 0.10417,
+                  "height": 0.02299
+                }
+              }
+            },
+            {
+              "at": 223,
+              "bright": 0,
+              "source": "compositor",
+              "sprite": {
+                "state": "seen",
+                "visible": true,
+                "components": 1,
+                "grid": [
+                  240,
+                  174
+                ],
+                "pixels": 58,
+                "box": {
+                  "x": 0.3875,
+                  "y": 0.37356,
+                  "width": 0.10417,
+                  "height": 0.02299
+                }
+              }
+            },
+            {
+              "at": 244,
+              "bright": 0,
+              "source": "compositor",
+              "sprite": {
+                "state": "seen",
+                "visible": true,
+                "components": 1,
+                "grid": [
+                  240,
+                  174
+                ],
+                "pixels": 58,
+                "box": {
+                  "x": 0.3875,
+                  "y": 0.37356,
+                  "width": 0.10417,
+                  "height": 0.02299
+                }
+              }
+            },
+            {
+              "at": 269,
+              "bright": 0,
+              "source": "compositor",
+              "sprite": {
+                "state": "seen",
+                "visible": true,
+                "components": 1,
+                "grid": [
+                  240,
+                  174
+                ],
+                "pixels": 61,
+                "box": {
+                  "x": 0.41667,
+                  "y": 0.36207,
+                  "width": 0.05,
+                  "height": 0.04598
+                }
+              }
+            },
+            {
+              "at": 592,
+              "bright": 0,
+              "source": "compositor",
+              "sprite": {
+                "state": "seen",
+                "visible": true,
+                "components": 1,
+                "grid": [
+                  240,
+                  174
+                ],
+                "pixels": 61,
+                "box": {
+                  "x": 0.41667,
+                  "y": 0.36207,
+                  "width": 0.05,
+                  "height": 0.04598
+                }
+              }
+            },
+            {
+              "at": 610,
+              "bright": 0,
+              "source": "ending",
+              "sprite": {
+                "state": "seen",
+                "visible": true,
+                "components": 1,
+                "grid": [
+                  240,
+                  173
+                ],
+                "pixels": 69,
+                "box": {
+                  "x": 0.4125,
+                  "y": 0.35838,
+                  "width": 0.05833,
+                  "height": 0.05202
+                }
+              }
+            }
+          ],
+          "contactSheetIndices": [
+            0,
+            5,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "edition": "after",
+      "status": "pass",
+      "observation": {
+        "status": "pass",
+        "description": "No matching bounded excursion of the selected color blob in captured frames",
+        "coverage": {
+          "colorAnchor": "#3ee6b2",
+          "normalization": "240 unit grid by longest side",
+          "region": {
+            "x": 0.09,
+            "y": 0.17,
+            "width": 0.73,
+            "height": 0.41
+          },
+          "minContrastDelta": 0,
+          "captured": 11,
+          "discardedAtCap": 0,
+          "decodeErrors": 0,
+          "clock": "host receipt in milliseconds, not a display refresh clock",
+          "frames": [
+            {
+              "at": 8,
+              "bright": 0,
+              "source": "compositor",
+              "sprite": {
+                "state": "seen",
+                "visible": true,
+                "components": 1,
+                "grid": [
+                  240,
+                  174
+                ],
+                "pixels": 61,
+                "box": {
+                  "x": 0.41667,
+                  "y": 0.36207,
+                  "width": 0.05,
+                  "height": 0.04598
+                }
+              }
+            },
+            {
+              "at": 35,
+              "bright": 0,
+              "source": "compositor",
+              "sprite": {
+                "state": "seen",
+                "visible": true,
+                "components": 1,
+                "grid": [
+                  240,
+                  174
+                ],
+                "pixels": 61,
+                "box": {
+                  "x": 0.41667,
+                  "y": 0.36207,
+                  "width": 0.05,
+                  "height": 0.04598
+                }
+              }
+            },
+            {
+              "at": 39,
+              "bright": 0,
+              "source": "baseline",
+              "sprite": {
+                "state": "seen",
+                "visible": true,
+                "components": 1,
+                "grid": [
+                  240,
+                  173
+                ],
+                "pixels": 69,
+                "box": {
+                  "x": 0.4125,
+                  "y": 0.35838,
+                  "width": 0.05833,
+                  "height": 0.05202
+                }
+              }
+            },
+            {
+              "at": 121,
+              "bright": 0,
+              "source": "compositor",
+              "sprite": {
+                "state": "seen",
+                "visible": true,
+                "components": 1,
+                "grid": [
+                  240,
+                  174
+                ],
+                "pixels": 61,
+                "box": {
+                  "x": 0.41667,
+                  "y": 0.36207,
+                  "width": 0.05,
+                  "height": 0.04598
+                }
+              }
+            },
+            {
+              "at": 137,
+              "bright": 0,
+              "source": "compositor",
+              "sprite": {
+                "state": "seen",
+                "visible": true,
+                "components": 1,
+                "grid": [
+                  240,
+                  174
+                ],
+                "pixels": 61,
+                "box": {
+                  "x": 0.41667,
+                  "y": 0.36207,
+                  "width": 0.05,
+                  "height": 0.04598
+                }
+              }
+            },
+            {
+              "at": 154,
+              "bright": 0,
+              "source": "compositor",
+              "sprite": {
+                "state": "seen",
+                "visible": true,
+                "components": 1,
+                "grid": [
+                  240,
+                  174
+                ],
+                "pixels": 61,
+                "box": {
+                  "x": 0.41667,
+                  "y": 0.36207,
+                  "width": 0.05,
+                  "height": 0.04598
+                }
+              }
+            },
+            {
+              "at": 170,
+              "bright": 0,
+              "source": "compositor",
+              "sprite": {
+                "state": "seen",
+                "visible": true,
+                "components": 1,
+                "grid": [
+                  240,
+                  174
+                ],
+                "pixels": 61,
+                "box": {
+                  "x": 0.41667,
+                  "y": 0.36207,
+                  "width": 0.05,
+                  "height": 0.04598
+                }
+              }
+            },
+            {
+              "at": 190,
+              "bright": 0,
+              "source": "compositor",
+              "sprite": {
+                "state": "seen",
+                "visible": true,
+                "components": 1,
+                "grid": [
+                  240,
+                  174
+                ],
+                "pixels": 61,
+                "box": {
+                  "x": 0.41667,
+                  "y": 0.36207,
+                  "width": 0.05,
+                  "height": 0.04598
+                }
+              }
+            },
+            {
+              "at": 207,
+              "bright": 0,
+              "source": "compositor",
+              "sprite": {
+                "state": "seen",
+                "visible": true,
+                "components": 1,
+                "grid": [
+                  240,
+                  174
+                ],
+                "pixels": 61,
+                "box": {
+                  "x": 0.41667,
+                  "y": 0.36207,
+                  "width": 0.05,
+                  "height": 0.04598
+                }
+              }
+            },
+            {
+              "at": 537,
+              "bright": 0,
+              "source": "ending",
+              "sprite": {
+                "state": "seen",
+                "visible": true,
+                "components": 1,
+                "grid": [
+                  240,
+                  173
+                ],
+                "pixels": 69,
+                "box": {
+                  "x": 0.4125,
+                  "y": 0.35838,
+                  "width": 0.05833,
+                  "height": 0.05202
+                }
+              }
+            },
+            {
+              "at": 548,
+              "bright": 0,
+              "source": "compositor",
+              "sprite": {
+                "state": "seen",
+                "visible": true,
+                "components": 1,
+                "grid": [
+                  240,
+                  174
+                ],
+                "pixels": 61,
+                "box": {
+                  "x": 0.41667,
+                  "y": 0.36207,
+                  "width": 0.05,
+                  "height": 0.04598
+                }
+              }
+            }
+          ],
+          "contactSheetIndices": [
+            0,
+            5,
+            10
+          ]
+        }
+      }
+    }
+  ],
+  "confirmation": {
+    "requested": 2,
+    "mode": "same recorded input & conditions; fresh browser context each trial",
+    "stable": true,
+    "variants": {
+      "before": {
+        "runs": 2,
+        "counts": {
+          "inconclusive": 2
+        },
+        "stable": true,
+        "statuses": [
+          "inconclusive",
+          "inconclusive"
+        ]
+      },
+      "after": {
+        "runs": 2,
+        "counts": {
+          "pass": 2
+        },
+        "stable": true,
+        "statuses": [
+          "pass",
+          "pass"
+        ]
+      }
+    },
+    "firstDivergence": null
+  }
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Dock Signal · rehearsal console</title
+  ><link rel="stylesheet" href="./style.css" />
+  <main class="room">
+    <div class="beam" aria-hidden="true"></div>
+    <section class="scope" aria-label="Signal monitor">
+      <span class="ticks" aria-hidden="true"></span><span class="axis" aria-hidden="true"></span
+      ><span id="drone" aria-label="Courier" role="img"></span>
+      <div class="scope-flash" aria-hidden="true"></div>
+    </section>
+    <section class="dock">
+      <small>LOCAL REHEARSAL / 04</small>
+      <h1>Dock Signal</h1>
+      <p>Keep the monitor and courier readable during a dispatch.</p>
+      <p class="warning">
+        Diagnostic controls below can briefly brighten the scene. Nothing plays automatically. Use
+        the static report instead if you prefer.
+      </p>
+      <div class="actions">
+        <button>Scan cargo</button><button>Confirm dock</button><button>Recalibrate drone</button
+        ><button>Shift position</button><button>Test monitor lamp</button>
+      </div>
+      <p role="status" aria-label="Dispatch state">Standby</p>
+    </section>
+  </main>
+  <script type="module" src="./app.mjs"></script>
+</html>

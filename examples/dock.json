@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "name": "Dock Signal",
+  "root": "dock-signal",
+  "entry": "index.html",
+  "variants": {
+    "before": "?edition=before",
+    "after": "?edition=after"
+  },
+  "controls": {
+    "scan": {
+      "role": "button",
+      "name": "Scan cargo"
+    },
+    "confirm": {
+      "role": "button",
+      "name": "Confirm dock"
+    },
+    "reshape": {
+      "role": "button",
+      "name": "Recalibrate drone"
+    },
+    "move": {
+      "role": "button",
+      "name": "Shift position"
+    },
+    "lamp": {
+      "role": "button",
+      "name": "Test monitor lamp"
+    },
+    "courier": {
+      "domId": "drone"
+    }
+  },
+  "conditions": {
+    "desktop": {
+      "viewport": {
+        "width": 930,
+        "height": 670
+      }
+    },
+    "phone": {
+      "viewport": {
+        "width": 390,
+        "height": 780
+      },
+      "touch": true,
+      "deviceScaleFactor": 1.5,
+      "cpuSlowdown": 4
+    }
+  },
+  "journeys": [
+    {
+      "id": "monitor-blink",
+      "title": "A cargo scan never blanks the monitor",
+      "profile": "competitive",
+      "condition": "desktop",
+      "steps": [
+        {
+          "op": "click",
+          "id": "scan"
+        }
+      ],
+      "check": {
+        "kind": "noBlankPulse",
+        "minBrightFraction": 0.81,
+        "minContrastDelta": 0.55,
+        "maxDurationMs": 380,
+        "region": {
+          "x": 0.17,
+          "y": 0.21,
+          "width": 0.22,
+          "height": 0.16
+        }
+      }
+    },
+    {
+      "id": "hud-light",
+      "title": "Dock confirmation can light the surround without blanking the monitor",
+      "profile": "competitive",
+      "condition": "desktop",
+      "steps": [
+        {
+          "op": "click",
+          "id": "confirm"
+        }
+      ],
+      "check": {
+        "kind": "noBlankPulse",
+        "minBrightFraction": 0.81,
+        "minContrastDelta": 0.55,
+        "maxDurationMs": 380,
+        "region": {
+          "x": 0.17,
+          "y": 0.21,
+          "width": 0.22,
+          "height": 0.16
+        }
+      }
+    },
+    {
+      "id": "courier-shape",
+      "title": "Recalibration preserves courier proportions",
+      "profile": "competitive",
+      "condition": "desktop",
+      "steps": [
+        {
+          "op": "click",
+          "id": "reshape"
+        }
+      ],
+      "check": {
+        "kind": "stableSprite",
+        "id": "courier",
+        "maxAreaRatio": 1.9,
+        "maxAspectRatio": 2.4,
+        "maxDurationMs": 380
+      }
+    },
+    {
+      "id": "courier-motion",
+      "title": "Moving the courier is not a shape defect",
+      "profile": "competitive",
+      "condition": "desktop",
+      "steps": [
+        {
+          "op": "click",
+          "id": "move"
+        }
+      ],
+      "check": {
+        "kind": "stableSprite",
+        "id": "courier",
+        "maxAreaRatio": 1.9,
+        "maxAspectRatio": 2.4,
+        "maxDurationMs": 380
+      }
+    }
+  ]
+}

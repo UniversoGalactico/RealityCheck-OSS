@@ -1,0 +1,14 @@
+node_modules/
+.realitycheck/
+.rc-contract-*/
+/artifacts/
+playwright-report/
+test-results/
+playwright-results/
+portable-results/
+.DS_Store
+
+# Common local outputs containing screenshots or user-supplied inputs
+/first-report/
+/qa/
+/qa-two/

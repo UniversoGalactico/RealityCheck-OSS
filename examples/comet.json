@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "name": "Comet Yard",
+  "root": "comet-yard",
+  "entry": "index.html",
+  "variants": {
+    "before": "?edition=before",
+    "after": "?edition=after",
+    "ambiguous": "?edition=ambiguous"
+  },
+  "conditions": {
+    "laptop": {
+      "viewport": {
+        "width": 900,
+        "height": 620
+      }
+    },
+    "phone": {
+      "viewport": {
+        "width": 390,
+        "height": 780
+      },
+      "touch": true,
+      "deviceScaleFactor": 1.5,
+      "cpuSlowdown": 4
+    }
+  },
+  "controls": {
+    "turn": {
+      "role": "button",
+      "name": "Bank turn"
+    },
+    "dust": {
+      "role": "button",
+      "name": "Clear dust"
+    },
+    "coast": {
+      "role": "button",
+      "name": "Coast normally"
+    }
+  },
+  "journeys": [
+    {
+      "id": "canvas-warp",
+      "title": "Banking never temporarily squashes the courier",
+      "profile": "competitive",
+      "condition": "laptop",
+      "steps": [
+        {
+          "op": "click",
+          "id": "turn"
+        }
+      ],
+      "check": {
+        "kind": "stableColorSprite",
+        "region": {
+          "x": 0.09,
+          "y": 0.17,
+          "width": 0.73,
+          "height": 0.41
+        },
+        "color": "#3ee6b2",
+        "tolerance": 18,
+        "minPixels": 6,
+        "maxAreaRatio": 1.8,
+        "maxAspectRatio": 2,
+        "maxDurationMs": 420
+      }
+    },
+    {
+      "id": "canvas-missing",
+      "title": "Clearing dust should not hide the courier",
+      "profile": "competitive",
+      "condition": "laptop",
+      "steps": [
+        {
+          "op": "click",
+          "id": "dust"
+        }
+      ],
+      "check": {
+        "kind": "stableColorSprite",
+        "region": {
+          "x": 0.09,
+          "y": 0.17,
+          "width": 0.73,
+          "height": 0.41
+        },
+        "color": "#3ee6b2",
+        "tolerance": 18,
+        "minPixels": 6,
+        "maxAreaRatio": 1.8,
+        "maxAspectRatio": 2,
+        "maxDurationMs": 420
+      }
+    },
+    {
+      "id": "canvas-coast",
+      "title": "The courier can move without a proportion defect",
+      "profile": "competitive",
+      "condition": "laptop",
+      "steps": [
+        {
+          "op": "click",
+          "id": "coast"
+        }
+      ],
+      "check": {
+        "kind": "stableColorSprite",
+        "region": {
+          "x": 0.09,
+          "y": 0.17,
+          "width": 0.73,
+          "height": 0.41
+        },
+        "color": "#3ee6b2",
+        "tolerance": 18,
+        "minPixels": 6,
+        "maxAreaRatio": 1.8,
+        "maxAspectRatio": 2,
+        "maxDurationMs": 420
+      }
+    }
+  ]
+}

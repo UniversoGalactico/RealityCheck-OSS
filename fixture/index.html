@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+    <title>Skyline · Dispatch desk</title>
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <div class="wordmark">
+          <span class="logo" aria-hidden="true">⌁</span> SKYLINE <span class="badge">LAB</span>
+        </div>
+        <span class="availability"><i></i> Dispatch online</span>
+      </header>
+      <main>
+        <section class="intro">
+          <p class="eyebrow">FLIGHT OPERATIONS / SHIFT 04</p>
+          <h1>Dispatch desk.</h1>
+          <p class="sub">Choose a route and review the live briefing.</p>
+        </section>
+        <div class="board">
+          <section class="routes panel">
+            <div class="section-top">
+              <p class="eyebrow">01 / ROUTE MAP</p>
+              <span class="count">3 routes</span>
+            </div>
+            <div id="routes" aria-label="Flight routes">
+              <button
+                class="route active"
+                data-testid="pick-orbit"
+                data-code="orbit"
+                aria-pressed="true"
+              >
+                <span class="icon">◉</span
+                ><span><b>Orbit</b><small>LOCAL / 01</small></span></button
+              ><button
+                class="route"
+                data-testid="pick-amber"
+                data-code="amber"
+                aria-pressed="false"
+              >
+                <span class="icon amber">◒</span
+                ><span><b>Amber</b><small>WEST / 02</small></span></button
+              ><button class="route" data-testid="pick-tide" data-code="tide" aria-pressed="false">
+                <span class="icon tide">≈</span><span><b>Tide</b><small>EAST / 03</small></span>
+              </button>
+            </div>
+          </section>
+          <section class="detail panel" aria-label="Briefing">
+            <div class="section-top">
+              <p class="eyebrow">02 / LIVE BRIEFING</p>
+              <span class="tag" data-testid="selected">Orbit</span>
+            </div>
+            <div class="scope" aria-hidden="true">
+              <div class="signal"></div>
+              <div class="sweepline"></div>
+              <div class="spark a"></div>
+              <div class="spark b"></div>
+              <div class="spark c"></div>
+              <b>RADAR / LINKED</b>
+            </div>
+            <h2 data-testid="preview">Orbit</h2>
+            <p id="description">Clear skies above the relay.</p>
+            <p class="status" data-testid="load-state" aria-live="polite">Ready</p>
+            <button class="retry" data-testid="retry" hidden>Retry preview</button>
+          </section>
+        </div>
+        <footer>
+          <button class="capsule" data-testid="help">☷ &nbsp; Flight settings</button
+          ><button class="cta" data-testid="dispatch">Start session <span>↗</span></button>
+        </footer>
+        <p class="announce" data-testid="session" aria-live="polite">Standing by</p>
+      </main>
+      <div class="guide" role="dialog" aria-modal="true" aria-labelledby="guide-title" hidden>
+        <div class="modal">
+          <p class="eyebrow">PILOT KIT / OPTIONS</p>
+          <h2 id="guide-title">Flight settings</h2>
+          <p>Keep your preferred map labels between visits.</p>
+          <button class="capsule" data-testid="labels" aria-pressed="false">
+            Detailed labels: off</button
+          ><button class="cta" data-testid="close">Done <span>↵</span></button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/app.mjs"></script>
+  </body>
+</html>

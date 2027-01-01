@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "name": "Capture cadence calibration",
+  "root": "flash-cadence",
+  "entry": "index.html",
+  "variants": {
+    "none": "?raf=0",
+    "one": "?raf=1",
+    "two": "?raf=2",
+    "four": "?raf=4",
+    "eight": "?raf=8",
+    "designedCut": "?raf=2"
+  },
+  "conditions": {
+    "desktop": {
+      "viewport": {
+        "width": 800,
+        "height": 600
+      },
+      "latencyMs": 0
+    },
+    "slow-handset": {
+      "viewport": {
+        "width": 390,
+        "height": 740
+      },
+      "touch": true,
+      "cpuSlowdown": 4,
+      "deviceScaleFactor": 1.5,
+      "reducedMotion": "reduce"
+    }
+  },
+  "journeys": [
+    {
+      "id": "probe",
+      "title": "Calibrate a bounded bright pulse after an ordinary interaction",
+      "profile": "hurried",
+      "condition": "desktop",
+      "steps": [
+        {
+          "op": "click",
+          "id": "run"
+        }
+      ],
+      "check": {
+        "kind": "noBlankPulse",
+        "minBrightFraction": 0.94,
+        "maxDurationMs": 350
+      }
+    }
+  ]
+}

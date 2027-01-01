@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><title>Turnstile session-isolation contract</title>
+  <p>Fresh entries: <span data-testid="visits"></span></p>
+  <button data-testid="disabled" disabled>Not available</button
+  ><span data-testid="plain">Non-focusable label</span>
+  <script>
+    const n = Number(localStorage.getItem('ordinary-visits') || '0') + 1;
+    localStorage.setItem('ordinary-visits', String(n));
+    document.querySelector('[data-testid="visits"]').textContent = String(n);
+  </script>
+</html>

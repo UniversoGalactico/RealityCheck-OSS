@@ -1,0 +1,72 @@
+{
+  "$schema": "../schema/realitycheck.schema.json",
+  "schema": 1,
+  "name": "Signal Hopper",
+  "root": "signal-hopper",
+  "entry": "index.html",
+  "variants": {
+    "before": "?edition=before",
+    "after": "?edition=after"
+  },
+  "conditions": {
+    "laptop": {
+      "viewport": {
+        "width": 900,
+        "height": 630
+      },
+      "latencyMs": 0
+    }
+  },
+  "journeys": [
+    {
+      "id": "resume-one-hop",
+      "title": "One key after resuming collects exactly one new signal",
+      "profile": "keyboard",
+      "condition": "laptop",
+      "steps": [
+        {
+          "op": "click",
+          "id": "start"
+        },
+        {
+          "op": "click",
+          "id": "pause"
+        },
+        {
+          "op": "click",
+          "id": "resume"
+        },
+        {
+          "op": "key",
+          "key": "ArrowRight"
+        }
+      ],
+      "check": {
+        "kind": "text",
+        "id": "score",
+        "value": "1"
+      }
+    },
+    {
+      "id": "ordinary-hop",
+      "title": "One ordinary key collects one signal",
+      "profile": "keyboard",
+      "condition": "laptop",
+      "steps": [
+        {
+          "op": "click",
+          "id": "start"
+        },
+        {
+          "op": "key",
+          "key": "ArrowRight"
+        }
+      ],
+      "check": {
+        "kind": "text",
+        "id": "score",
+        "value": "1"
+      }
+    }
+  ]
+}
