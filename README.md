@@ -8,9 +8,13 @@
 
 ## Run the example
 
-Use Node.js 20, 22 or 24. In the project directory:
+Use Node.js 22 or 24 for the simplest cross-platform setup. Node 20 also runs the CLI; on shells that pass wildcards literally, use Node 22 or 24 for the contributor test suite.
+
+From a Git clone (or skip the first two lines if you extracted the source ZIP):
 
 ```sh
+git clone https://github.com/UniversoGalactico/RealityCheck-OSS.git
+cd RealityCheck-OSS
 npm ci
 npx --no-install playwright install chromium --only-shell
 npm run quick -- --out ./first-report
@@ -42,5 +46,9 @@ Use disposable data. The editor has no autosave: download the recipe before leav
 - **Scope:** headless Chromium; keyboard, pointer and emulated touch. No guarantee of catching a single flash, no user-liking score, no real-device, sound, multiplayer or native game certification.
 
 This distribution contains the tool, original fixtures, source tests and a demonstrable failure; no reports from third-party applications. npm publishing is intentionally disabled. There is no need to look up or install a similarly named npm package.
+
+## License
+
+The project is [MIT licensed](LICENSE). You may use, modify, redistribute and sell the original software, including in commercial products, as long as you keep the copyright and permission notice in copies or substantial portions. Dependencies retain their [own licenses](NOTICES.md).
 
 [Command guide](docs/COMMANDS.md) · [Contribute](CONTRIBUTING.md) · [Report privately](SECURITY.md) · [Third-party notices](NOTICES.md) · [MIT license](LICENSE)

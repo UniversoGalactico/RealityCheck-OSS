@@ -52,5 +52,13 @@
     "CONTRIBUTING.md",
     "SECURITY.md",
     "CHANGELOG.md"
-  ]
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/UniversoGalactico/RealityCheck-OSS.git"
+  },
+  "homepage": "https://github.com/UniversoGalactico/RealityCheck-OSS#readme",
+  "bugs": {
+    "url": "https://github.com/UniversoGalactico/RealityCheck-OSS/issues"
+  }
 }
